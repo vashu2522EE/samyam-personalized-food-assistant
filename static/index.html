@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sāmyam - Find Your Balance</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+    <!-- 1. Landing Page -->
+    <div id="landing-page">
+        <div class="logo">Sāmyam<br><span
+                style="font-size: 0.6em; font-family: var(--font-body); display: block; margin-top: 2px;">साम्यम्</span>
+        </div>
+        <div class="hero-text">From medical reports to<br>mindful meals</div>
+        <div class="sub-text">
+            Sāmyam recommends foods that complement your body's needs — enhancing recovery, supporting wellness, and
+            promoting overall vitality. It doesn't replace medicine; it guides you toward harmony through informed
+            nourishment.
+        </div>
+        <button class="cta-button" onclick="openProfileModal()">Begin your Balance</button>
+    </div>
+
+    <!-- 2. Profile Modal -->
+    <div id="profile-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 1rem;">Basic Details</h2>
+            <form id="profile-form">
+                <div class="form-grid">
+                    <input type="text" id="name" placeholder="Your Name" required>
+
+                    <div style="display:flex; gap:0.8rem;">
+                        <input type="number" id="age" placeholder="Age" required style="width: 80px;">
+                        <select id="gender" required style="width: 120px;">
+                            <option value="">Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <input type="text" id="city" placeholder="Your City / Region" required style="flex:1;">
+                    </div>
+
+                    <div style="display:flex; gap:0.8rem;">
+                        <input type="number" id="height_cm" placeholder="Height (cm)" required style="flex:1;">
+                        <input type="number" id="weight_kg" placeholder="Weight (kg)" required style="flex:1;">
+                    </div>
+
+                    <div style="display:flex; gap:0.8rem;">
+                        <select id="activity" required style="flex:1;">
+                            <option value="">Activity Level</option>
+                            <option value="low">Low (Sedentary)</option>
+                            <option value="moderate">Moderate (Light exercise)</option>
+                            <option value="high">High (Active/athlete)</option>
+                        </select>
+                        <input type="text" id="allergies" placeholder="Any Allergies" style="flex:2;">
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <button type="button" class="cta-button" onclick="openBiomarkerModal()">Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Biomarker Modal -->
+    <div id="biomarker-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Enter Biomarkers</h2>
+            <p style="margin-top: -0.5rem; margin-bottom: 1.5rem; color: #666; font-size: 0.9em;">Enter values from your
+                report. Leave blank if not tested.</p>
+
+            <div id="biomarker-container" style="max-height: 400px; overflow-y: scroll; margin-bottom: 2rem;">
+                <!-- Rows injected by JS via fixed configuration -->
+            </div>
+
+            <!-- REMOVED Add Another Button per strict requirements -->
+            <br>
+
+            <button class="cta-button" onclick="submitAnalysis()">Generate Plan</button>
+        </div>
+    </div>
+
+    <!-- 4. Results Page -->
+    <div id="results-page">
+        <div class="logo" style="text-align: center;">Sāmyam<br><span
+                style="font-size: 0.6em; font-family: var(--font-body); display: block; margin-top: 2px;">साम्यम्</span>
+        </div>
+        <div id="results-intro"
+            style="text-align: center; margin-bottom: 2rem; font-size: 1.3rem; max-width: 800px; margin-left: auto; margin-right: auto; color: #444;">
+            Here are Sāmyam ai's recommendation based on your profile -age, region and medical report
+        </div>
+
+        <div class="results-grid">
+            <div class="list-card">
+                <h3>Consider Eating these:</h3>
+                <div id="eat-list" class="lined-list">
+                    <!-- Items -->
+                </div>
+            </div>
+            <div class="list-card">
+                <h3>Avoid these:</h3>
+                <div id="avoid-list" class="lined-list">
+                    <!-- Items -->
+                </div>
+            </div>
+        </div>
+
+        <div class="suggestion-box">
+            <div class="suggestion-header">Keep in Mind</div>
+            <div id="suggestion-content" class="suggestion-content">
+                <!-- Guidance Notes -->
+            </div>
+            <div id="targets-display" style="margin-top: 1rem; font-weight: bold; color: #555;">
+                <!-- Calories / Water -->
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            <label>
+                <input type="checkbox" id="consent-check">
+                I By proceeding, you agree that Sāmyam's suggestions are for wellness guidance only and do not replace
+                medical advice.
+            </label>
+        </div>
+
+        <button class="get-list-btn" onclick="downloadResults()">Get List</button>
+    </div>
+
+    <!-- Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="/static/scripts.js"></script>
+</body>
+
+</html>
