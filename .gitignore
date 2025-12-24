@@ -1,0 +1,10 @@
+# Environment variables (secrets)
+.env
+api.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# macOS junk
+.DS_Store
