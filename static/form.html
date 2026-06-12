@@ -1,0 +1,122 @@
+<!-- filename: static/form.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sāmyam — Your Profile</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>Sāmyam</h1>
+            <p>find your equilibrium</p>
+        </div>
+
+        <h1 class="hero-text" style="font-size:2.2rem; margin-bottom:20px;">Tell us about yourself</h1>
+        <p class="hero-sub" style="margin-bottom:30px;">We’ll read your report and tailor local-first food guidance.</p>
+
+        <form id="profileForm" class="form-card"
+            style="display:flex; flex-direction:column; gap:15px; width:100%; max-width:700px;">
+            <div class="form-row">
+                <input type="text" name="name" placeholder="Your Name" required style="flex:2" />
+                <input type="number" name="age" placeholder="Age" required style="flex:1" />
+                <select name="gender" required style="flex:1">
+                    <option value="Male" selected>Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <input type="number" name="height_cm" placeholder="Height (cm)" required style="flex:1" />
+                <input type="number" name="weight_kg" placeholder="Weight (kg)" required style="flex:1" />
+            </div>
+
+            <div class="form-row">
+                <input type="text" name="location" placeholder="City/District (e.g., Bhopal)" required style="flex:2" />
+                <select name="activity" required style="flex:1">
+                    <option value="low">Low Activity</option>
+                    <option value="moderate" selected>Moderate</option>
+                    <option value="high">High Activity</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label style="font-size:0.85rem; color:#666;">Allergies (hold Ctrl/Cmd to select multiple)</label>
+                <select name="allergies_select" multiple style="height:120px;">
+                    <option value="Milk/Dairy">Milk/Dairy</option>
+                    <option value="Egg">Egg</option>
+                    <option value="Peanut">Peanut</option>
+                    <option value="Tree Nuts">Tree Nuts (Almond, Walnut, Cashew, Pistachio, Pecan, Hazelnut, Macadamia)
+                    </option>
+                    <option value="Soy">Soy</option>
+                    <option value="Sesame">Sesame</option>
+                    <option value="Mustard">Mustard</option>
+                    <option value="Wheat/Gluten">Wheat/Gluten</option>
+                    <option value="Fish">Fish</option>
+                    <option value="Shellfish">Shellfish</option>
+                    <option value="Garlic/Onion">Garlic/Onion</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="file" style="display:block; margin-bottom:6px; color:#666; font-size:0.9rem;">Upload Medical
+                    Report (PDF/Image)</label>
+                <input type="file" id="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required />
+            </div>
+
+            <div class="disclaimer" style="display:flex; align-items:center; gap:8px;">
+                <input type="checkbox" id="agree" name="agree" required />
+                <label for="agree">I understand Sāmyam provides wellness guidance only and does not replace medical
+                    advice.</label>
+            </div>
+
+            <div style="text-align:center; margin-top:10px;">
+                <button type="submit" class="btn" style="background:#333; color:#fff;">Analyze</button>
+            </div>
+        </form>
+
+        <div class="disclaimer" style="margin-top:25px; text-align:center; font-size:0.8rem; color:#777;">
+            The food suggestions aim to enhance well-being and do not replace professional medical care.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const form = e.target;
+            const fd = new FormData(form);
+
+            const sel = form.elements['allergies_select'];
+            const selected = Array.from(sel.selectedOptions).map(o => o.value);
+            fd.append('allergies', selected.join(','));
+
+            fd.append('agree', form.elements['agree'].checked ? 'true' : 'false');
+
+            try {
+                const res = await fetch('/analyze', { method: 'POST', body: fd });
+                if (res.ok) {
+                    const data = await res.json();
+                    localStorage.setItem('samyam_results', JSON.stringify(data));
+                    window.location.href = '/static/results.html';
+                } else {
+                    alert('Error analyzing report. Please try again.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('An error occurred. Make sure the backend is running.');
+            }
+        });
+    </script>
+</body>
+
+</html>

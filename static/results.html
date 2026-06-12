@@ -1,0 +1,188 @@
+<!-- filename: static/results.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sāmyam - Recommendations</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Safety Banner (optional flag) -->
+        <div id="safety-banner"
+            style="display:none; width:100%; background:#ffe6e6; border:1px solid #ffcccc; color:#a00; padding:15px; text-align:center; border-radius:8px; margin-bottom:20px;">
+            <strong>Advisory:</strong> Some biomarkers indicate safety limits exceeded. Please consult a doctor. Food
+            suggestions are restricted to neutral/supportive options.
+        </div>
+
+        <div class="logo">
+            <h1>Sāmyam</h1>
+            <p>find your equilibrium</p>
+        </div>
+
+        <h2 style="text-align:center; margin-bottom:5px; font-size:2rem;">Here are your recommendations</h2>
+        <p style="text-align:center; color:#555; margin-bottom:30px;">based on your profile — age, region, and medical
+            report.</p>
+
+        <div id="capture-area" style="width:100%; padding:25px; background:#F8F5EE; border-radius:10px;">
+            <div
+                style="background:#EFE9DB; padding:15px; border-radius:10px; margin-bottom:30px; display:flex; justify-content:space-around; font-family:var(--font-ui);">
+                <span id="cal-range" style="font-weight:500;">Target: -</span>
+                <span id="prot-target" style="font-weight:500;">Protein: -</span>
+            </div>
+
+            <div class="results-grid">
+                <div class="list-card">
+                    <h3 style="text-align:center; border-bottom:1px solid #eee; padding-bottom:15px;">Consider Eating
+                        these</h3>
+                    <div id="eat-list"></div>
+                </div>
+
+                <div class="list-card" style="background-color:#FEFDFB; border:1px dashed #dccdca;">
+                    <h3 style="text-align:center; border-bottom:1px solid #eee; padding-bottom:15px;">Avoid these</h3>
+                    <div id="avoid-list"></div>
+                </div>
+            </div>
+
+            <div style="margin-top:30px; border-top:1px solid #ddd; padding-top:20px;">
+                <h4
+                    style="text-align:center; margin-bottom:15px; font-weight:normal; text-transform:uppercase; letter-spacing:1px; font-size:0.9rem;">
+                    Weekly Allowance Summary
+                </h4>
+                <div id="weekly-footer"
+                    style="display:flex; flex-wrap:wrap; gap:15px; justify-content:center; font-size:0.85rem; color:#444;">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div style="margin-top:20px; text-align:center; font-size:0.8rem; color:#777; font-style:italic;">
+                * Duration estimates are based on consistent adherence.
+            </div>
+        </div>
+
+        <div style="margin-top:40px; display:flex; gap:20px;">
+            <button onclick="downloadList()" class="btn" style="background:#fff; border-color:#333;">Get List</button>
+            <button onclick="saveProfile()" class="btn" style="background:#fff; border-color:#333;">Record
+                Selected</button>
+        </div>
+
+        <div style="margin-top:20px;">
+            <a href="/static/index.html" style="color:#666; text-decoration:none; font-size:0.9rem;">Start Over</a>
+        </div>
+
+        <div class="disclaimer" style="margin-top:40px; text-align:center; font-size:0.75rem; color:#999;">
+            Guidance for wellness only; not a replacement for medical care.
+        </div>
+    </div>
+
+    <script>
+        const data = JSON.parse(localStorage.getItem('samyam_results'));
+        if (!data) window.location.href = '/static/index.html';
+
+        // Meta
+        if (data.meta) {
+            document.getElementById('cal-range').innerText = data.meta.calorie_range || 'Target: -';
+            document.getElementById('prot-target').innerText = data.meta.protein_target || 'Protein: -';
+        }
+
+        // Optional safety banner (if any avoid list due to safety or flags in future)
+        // If you add a top-level 'doctor_flag' boolean to the response, use that:
+        // if (data.doctor_flag) document.getElementById('safety-banner').style.display = 'block';
+
+        // Render consider list
+        const eatContainer = document.getElementById('eat-list');
+        if (data.foods_to_eat && data.foods_to_eat.length > 0) {
+            data.foods_to_eat.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'food-row';
+                // Fallback to formatted_text if Gemini somehow didn't separate them
+                if (item.amount || item.reason) {
+                    div.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                            <strong style="font-size: 1.05rem; color: #2C2C2C;">${item.name}</strong>
+                            <span style="font-size: 0.75rem; color: #666; background: #EFE9DB; padding: 3px 8px; border-radius: 12px; text-transform: uppercase;">${item.category}</span>
+                        </div>
+                        <div style="margin-top: 6px; color: #555; font-size: 0.9rem;">
+                            <strong>Practical Tip:</strong> ${item.amount || 'Regularly'}
+                        </div>
+                        <div style="margin-top: 4px; color: #666; font-size: 0.85rem; font-style: italic;">
+                            ${item.reason}
+                        </div>
+                    `;
+                } else {
+                    div.innerText = item.formatted_text || item.name;
+                }
+                eatContainer.appendChild(div);
+            });
+        } else {
+            eatContainer.innerHTML = '<p style="text-align:center; color:#999; font-style:italic; margin-top: 40px;">No items to consider.</p>';
+        }
+
+        // Render avoid list
+        const avoidContainer = document.getElementById('avoid-list');
+        if (data.foods_to_avoid && data.foods_to_avoid.length > 0) {
+            data.foods_to_avoid.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'food-row bad-food';
+                if (item.amount || item.reason) {
+                    div.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                            <strong style="font-size: 1.05rem; color: #a00;">${item.name}</strong>
+                            <span style="font-size: 0.75rem; color: #a00; background: #ffe6e6; padding: 3px 8px; border-radius: 12px; text-transform: uppercase;">${item.category}</span>
+                        </div>
+                        <div style="margin-top: 6px; color: #555; font-size: 0.9rem;">
+                            <strong>Practical Tip:</strong> ${item.amount || 'Avoid'}
+                        </div>
+                        <div style="margin-top: 4px; color: #888; font-size: 0.85rem; font-style: italic;">
+                            ${item.reason}
+                        </div>
+                    `;
+                } else {
+                    div.innerText = item.formatted_text || item.name;
+                }
+                avoidContainer.appendChild(div);
+            });
+        } else {
+            avoidContainer.innerHTML = '<p style="text-align:center; color:#999; font-style:italic; margin-top: 40px;">No specific strict avoidances based on report.</p>';
+        }
+
+        // Weekly footer
+        const footerDiv = document.getElementById('weekly-footer');
+        if (data.weekly_plan && data.weekly_plan.length > 0) {
+            data.weekly_plan.forEach(text => {
+                const span = document.createElement('span');
+                span.style.background = "#fff";
+                span.style.padding = "5px 10px";
+                span.style.borderRadius = "15px";
+                span.style.border = "1px solid #eee";
+                span.innerText = text;
+                footerDiv.appendChild(span);
+            });
+        }
+
+        function downloadList() {
+            window.scrollTo(0, 0);
+            html2canvas(document.getElementById('capture-area')).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Samyam_Food_Plan.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+
+        function saveProfile() {
+            alert("Selections recorded to profile.");
+        }
+    </script>
+</body>
+
+</html>

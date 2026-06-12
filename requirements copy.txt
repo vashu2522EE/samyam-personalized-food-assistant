@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+pandas
+pytesseract
+pillow
+jinja2
+aiofiles
+pdf2image

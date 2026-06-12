@@ -1,155 +1,84 @@
-from fastapi import FastAPI, HTTPException
+# filename: app/main.py
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
-from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
+from app.ocr_engine import extract_text_from_file
+from app.biomarker_parser import parse_biomarkers
+from app.recommendation_engine import engine
+from app.models import UserProfile, RecommendationResponse
 from typing import List
+import json
 import uvicorn
-from contextlib import asynccontextmanager
-from dotenv import load_dotenv
 
-from .models import (
-    UserProfile, Biomarker, Schema1Request, Schema2Response, 
-    DailyTargets, Range, Meta, Constraints, OptimalRange, Location
+app = FastAPI()
+
+# CORS for local development; tighten in production
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
-from .logic import load_data, calculate_metrics, get_optimal_ranges, filter_foods
-from .llm import init_llm, process_wellness_plan
-
-load_dotenv("api.env")
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    # Startup
-    load_data()
-    init_llm()
-    yield
-    # Shutdown
-
-app = FastAPI(lifespan=lifespan)
-
-# Request Model for the API (Frontend sends this)
-class FrontendAnalysisRequest(BaseModel):
-    profile: UserProfile
-    biomarkers: List[dict] # {name, value, unit} - simplified input from JS
-
-@app.post("/analyze", response_model=Schema2Response)
-async def analyze(request: FrontendAnalysisRequest):
-    # 1. Deterministic Calculations
-    metrics = calculate_metrics(
-        gender=request.profile.gender,
-        weight_kg=request.profile.weight_kg,
-        height_cm=request.profile.height_cm,
-        age=request.profile.age,
-        activity=request.profile.activity_level
-    )
-    
-    # 2. Enrich Biomarkers with Ranges
-    enriched_biomarkers = []
-    for b in request.biomarkers:
-        b_name = b.get("name")
-        b_val = float(b.get("value"))
-        b_unit = b.get("unit")
-        
-        ranges = get_optimal_ranges(request.profile.gender, b_name)
-        
-        enriched_biomarkers.append(Biomarker(
-            name=b_name,
-            value=b_val,
-            unit=b_unit,
-            optimal_range=OptimalRange(low=ranges["low"], high=ranges["high"]),
-            category="food_responsive"
-        ))
-
-    # 3. Filter Foods
-    # Collect allergies from somewhere? The UserProfile defined in models has UserProfile (basic info).
-    # Wait, the Schema1 'user_profile' Pydantic model doesn't have allergies strings directly?
-    # Schema1 has "constraints" -> "allergies".
-    # But UserProfile model in models.py (Step 130) has name, age, gender... location.
-    # FrontendRequest needs to pass allergies too?
-    # I should update FrontendAnalysisRequest to include allergies or use Constraints.
-    # The Schema1 definition has "constraints": {"allergies": []}. 
-    # Frontend logic should pass allergies.
-    
-    # Let's assume the frontend sends allergies inside constraints or separate logic.
-    # I will modify FrontendAnalysisRequest loosely or expect them.
-    pass 
-    
-# I need to redefine the Request model quickly to be practical for the frontend to send.
-class AnalysisPayload(BaseModel):
-    profile: UserProfile
-    biomarkers: List[dict]
-    allergies: List[str]
-
-@app.post("/analyze_complete", response_model=Schema2Response)
-async def analyze_complete(payload: AnalysisPayload):
-    # 1. Math
-    metrics = calculate_metrics(
-        gender=payload.profile.gender,
-        weight_kg=payload.profile.weight_kg,
-        height_cm=payload.profile.height_cm,
-        age=payload.profile.age,
-        activity=payload.profile.activity_level
-    )
-
-    # 2. Biomarkers
-    enriched_biomarkers = []
-    for b in payload.biomarkers:
-        # User input might ignore case, but logic expects cleaner handling.
-        ranges = get_optimal_ranges(payload.profile.gender, b['name'])
-        enriched_biomarkers.append(Biomarker(
-            name=b['name'],
-            value=float(b['value']),
-            unit=b['unit'],
-            optimal_range=OptimalRange(low=ranges['low'], high=ranges['high']),
-            category=b.get('category', 'food_responsive')
-        ))
-        
-    # 3. Food Catalog
-    # Uses allergies + city -> region logic
-    food_catalog = filter_foods(payload.allergies, payload.profile.location.city)
-    
-    # 4. Construct Schema 1
-    daily_targets = DailyTargets(
-        calorie_range_kcal=Range(min=metrics["calorie_range_kcal"]["min"], max=metrics["calorie_range_kcal"]["max"]),
-        water_range_liters=Range(min=metrics["water_range_liters"]["min"], max=metrics["water_range_liters"]["max"])
-    )
-    
-    constraints = Constraints(
-        allergies=payload.allergies,
-        exclude_supplements=True,
-        exclude_medical_advice=True
-    )
-    
-    schema1_req = Schema1Request(
-        meta=Meta(),
-        user_profile=payload.profile,
-        daily_targets=daily_targets,
-        biomarkers=enriched_biomarkers,
-        constraints=constraints,
-        food_catalog=food_catalog
-    )
-    
-    # 5. Call LLM
-    result_schema2 = process_wellness_plan(schema1_req)
-    
-    # --- CRITICAL GUARDRAIL ---
-    # Inspect user-provided biomarkers
-    has_food_responsive = any(b.category == "food_responsive" for b in enriched_biomarkers)
-    
-    if not has_food_responsive:
-        # Force empty lists
-        result_schema2.consider_eating = []
-        result_schema2.avoid_eating = []
-        print("GUARDRAIL ACTIVE: No food-responsive biomarkers found. Food lists cleared.")
-        
-    return result_schema2
-
-
+# Serve static files (index, results, css)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-@app.get("/")
-async def read_root():
-    return FileResponse("static/index.html")
+@app.post("/analyze", response_model=RecommendationResponse)
+async def analyze_report(
+    name: str = Form(...),
+    age: int = Form(...),
+    gender: str = Form(...),                 # "Male" | "Female"
+    location: str = Form(...),
+    height_cm: float = Form(...),            # REQUIRED
+    weight_kg: float = Form(...),            # REQUIRED
+    activity: str = Form(...),               # "low" | "moderate" | "high"
+    allergies: str = Form(""),               # Comma separated (from multi-select)
+    file: UploadFile = File(...),
+    agree: bool = Form(False)                # consent checkbox in form
+):
+    if not agree:
+        raise HTTPException(status_code=400, detail="Consent required: wellness guidance only; not medical advice.")
+
+    # 1) Read and OCR file via Tesseract
+    content = await file.read()
+    text = await extract_text_from_file(content, file.filename)
+
+    # Allow processing even if OCR returns empty (graceful partial data rule)
+    # But log the condition for debugging
+    if not text:
+        print("Warning: OCR returned empty text; proceeding with available profile-only recommendations.")
+
+    # 2) Parse biomarkers (works with partial availability; do not force missing markers)
+    try:
+        biomarkers = parse_biomarkers(text, gender)
+    except Exception as e:
+        print(f"Biomarker parse error: {e}")
+        biomarkers = []
+
+    # 3) Normalize allergies from comma-separated string
+    allergy_list: List[str] = []
+    if allergies:
+        allergy_list = [a.strip() for a in allergies.split(',') if a.strip()]
+
+    # 4) Build UserProfile
+    profile = UserProfile(
+        name=name,
+        age=age,
+        gender=gender,
+        location=location,
+        height_cm=height_cm,
+        weight_kg=weight_kg,
+        activity_level=activity,
+        allergies=allergy_list
+    )
+
+    # 5) Generate region-first, allergy-aware recommendations with amounts/week and 12-week expectations
+    recommendation = engine.generate(profile, biomarkers)
+
+    # 6) Return JSON matching RecommendationResponse (frontend reads localStorage and renders results.html)
+    return recommendation
 
 if __name__ == "__main__":
-    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+    # Run: uvicorn app.main:app --reload
+    uvicorn.run(app, host="0.0.0.0", port=8000)

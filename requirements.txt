@@ -2,5 +2,8 @@ fastapi
 uvicorn
 pandas
 python-multipart
-openai
+google-genai
 python-dotenv
+pytesseract
+Pillow
+pdf2image

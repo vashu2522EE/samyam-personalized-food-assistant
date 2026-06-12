@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sāmyam - Find Your Balance</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+    <!-- 1. Landing Page -->
+    <div id="landing-page">
+        <h1>Sāmyam</h1>
+        <p>Find your equilibrium</p>
+        <button class="cta-button" onclick="showInputModal()">Begin your Balance</button>
+    </div>
+
+    <!-- 2. Input Modal -->
+    <div id="input-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Your Profile</h2>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="number" id="age" placeholder="Age" required style="width: 50%;">
+                        <select id="gender" required style="width: 50%;">
+                            <option value="">Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="number" id="height" placeholder="Height (cm)" required>
+                        <input type="number" id="weight" placeholder="Weight (kg)" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Activity Level</label>
+                    <select id="activity" required>
+                        <option value="low">Low (Sedentary)</option>
+                        <option value="moderate">Moderate (Light exercise)</option>
+                        <option value="high">High (Athlete/Intense)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>City / District</label>
+                    <input type="text" id="city" placeholder="Bhopal, Indore, etc." required list="indian-districts">
+                    <datalist id="indian-districts">
+                        <!-- Populated internally or via JS -->
+                        <option value="Bhopal">
+                        <option value="Indore">
+                        <option value="Mumbai">
+                        <option value="Delhi">
+                        <option value="Bangalore">
+                    </datalist>
+                </div>
+                <div class="form-group">
+                    <label>Allergies (comma separated)</label>
+                    <input type="text" id="allergies" placeholder="e.g. Fish, Wheat">
+                </div>
+                <div class="form-group">
+                    <label>Upload Medical Report (PDF)</label>
+                    <input type="file" id="report-upload" accept="application/pdf">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" required> I understand this is for wellness guidance only, not medical
+                        advice.
+                    </label>
+                </div>
+                <button type="button" class="cta-button" style="width: 100%;" onclick="processInput()">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Recheck Screen -->
+    <div id="recheck-screen">
+        <h2>Confirm Your Biomarkers</h2>
+        <p>We extracted these from your report. Please verify or add values.</p>
+
+        <table class="biomarker-table">
+            <thead>
+                <tr>
+                    <th>Biomarker</th>
+                    <th>Value</th>
+                    <th>Unit</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="biomarker-list">
+                <!-- Rows injected by JS -->
+            </tbody>
+        </table>
+
+        <button class="cta-button" onclick="addBiomarkerRow()">+ Add Row</button>
+        <br><br>
+        <button class="cta-button" onclick="submitAnalysis()">Generate Plan</button>
+    </div>
+
+    <!-- 4. Results Page -->
+    <div id="results-page">
+        <div class="metrics-header">
+            <h2 id="calories-display">Target: [ - ] kcal/day</h2>
+            <p id="protein-display" style="color: #666;">Protein: - </p>
+        </div>
+
+        <div class="lists-container">
+            <div class="list-col">
+                <h3>Consider Eating</h3>
+                <div id="eat-list">
+                    <!-- Items -->
+                </div>
+            </div>
+            <div class="list-col">
+                <h3>Avoid / Limit</h3>
+                <div id="avoid-list">
+                    <!-- Items -->
+                </div>
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <h3>Lifestyle Balance</h3>
+            <ul id="notes-list">
+                <!-- Notes -->
+            </ul>
+            <p id="duration-display" style="margin-top: 1rem; font-weight: bold;">Estimated Duration: 8 weeks</p>
+        </div>
+
+        <div class="card-footer">
+            <p>Guidance for wellness only; not a replacement for medical care.</p>
+            <button class="cta-button" onclick="exportResults()">Get List (PNG)</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="/static/scripts.js"></script>
+</body>
+
+</html>
