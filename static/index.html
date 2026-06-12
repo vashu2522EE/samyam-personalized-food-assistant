@@ -1,0 +1,154 @@
+<!-- filename: static/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sāmyam - Find Your Equilibrium</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Britney (logo intent) + Bonny (UI intent) via fallbacks -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <div class="container" id="landing-page">
+        <div class="logo">
+            <h1>Sāmyam</h1>
+            <p>find your equilibrium</p>
+        </div>
+
+        <h1 class="hero-text">From medical reports to mindful meals</h1>
+        <p class="hero-sub">
+            Sāmyam recommends foods that complement your body's needs — enhancing recovery, supporting wellness, and
+            vitality.
+            It doesn't replace medicine; it guides you toward harmony through informed nourishment.
+        </p>
+
+        <button onclick="openModal()" class="btn">Begin your Balance</button>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="logo" style="margin-bottom: 20px;">
+                <h1 style="font-size: 1.5rem;">Sāmyam</h1>
+            </div>
+
+            <form id="profileForm" style="display: flex; flex-direction: column; gap: 15px;">
+                <div class="form-row">
+                    <input type="text" name="name" placeholder="Name" required style="flex:2" />
+                    <input type="number" name="age" placeholder="Age" required style="flex:1" />
+                    <select name="gender" required style="flex:1">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <input type="number" name="height_cm" placeholder="Height (cm)" required style="flex:1" />
+                    <input type="number" name="weight_kg" placeholder="Weight (kg)" required style="flex:1" />
+                </div>
+
+                <div class="form-row">
+                    <input type="text" name="location" placeholder="City/District" required style="flex:2" />
+                    <select name="activity" required style="flex:1">
+                        <option value="low">Low Activity</option>
+                        <option value="moderate" selected>Moderate</option>
+                        <option value="high">High Activity</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label style="font-size:0.8rem; color:#666;">Allergies (Hold Ctrl/Cmd to select multiple)</label>
+                    <select name="allergies_select" multiple style="height: 110px;">
+                        <option value="Milk/Dairy">Milk/Dairy</option>
+                        <option value="Egg">Egg</option>
+                        <option value="Peanut">Peanut</option>
+                        <option value="Tree Nuts">Tree Nuts (Almond, Walnut, etc)</option>
+                        <option value="Soy">Soy</option>
+                        <option value="Sesame">Sesame</option>
+                        <option value="Mustard">Mustard</option>
+                        <option value="Wheat/Gluten">Wheat/Gluten</option>
+                        <option value="Fish">Fish</option>
+                        <option value="Shellfish">Shellfish</option>
+                        <option value="Garlic/Onion">Garlic/Onion</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="file" style="display:block; margin-bottom:6px; color:#666; font-size:0.9rem;">
+                        Upload Medical Report (PDF/Image)
+                    </label>
+                    <input type="file" name="file" id="file" accept=".pdf,.png,.jpg,.jpeg" required />
+                </div>
+
+                <div class="disclaimer" style="display:flex; align-items:center; gap:8px;">
+                    <input type="checkbox" id="agree" name="agree" required />
+                    <label for="agree">I understand Sāmyam provides wellness guidance only and does not replace medical
+                        advice.</label>
+                </div>
+
+                <div style="text-align:center;">
+                    <button type="submit" class="btn" style="background:#333; color:#fff;">Analyze</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="loading" id="loader">
+        <div style="text-align:center;">
+            <div class="logo">
+                <h1>Sāmyam</h1>
+            </div>
+            <p>Analyzing biomarkers...</p>
+        </div>
+    </div>
+
+    <script>
+        function openModal() { document.getElementById('modal-overlay').style.display = 'flex'; }
+        function closeModal() { document.getElementById('modal-overlay').style.display = 'none'; }
+
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            document.getElementById('loader').style.display = 'flex';
+            document.getElementById('modal-overlay').style.display = 'none';
+
+            const form = e.target;
+            const formData = new FormData(form);
+
+            // allergies multi-select → comma string
+            const sel = form.elements['allergies_select'];
+            const selected = Array.from(sel.selectedOptions).map(o => o.value);
+            formData.append('allergies', selected.join(','));
+
+            // agree checkbox to boolean expected by backend
+            formData.append('agree', form.elements['agree'].checked ? 'true' : 'false');
+
+            try {
+                const res = await fetch('/analyze', { method: 'POST', body: formData });
+                if (res.ok) {
+                    const data = await res.json();
+                    localStorage.setItem('samyam_results', JSON.stringify(data));
+                    window.location.href = '/static/results.html';
+                } else {
+                    alert('Error analyzing report. Please try again.');
+                    document.getElementById('loader').style.display = 'none';
+                    openModal();
+                }
+            } catch (err) {
+                console.error(err);
+                alert('An error occurred.');
+                document.getElementById('loader').style.display = 'none';
+                openModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

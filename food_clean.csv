@@ -1,0 +1,122 @@
+food_name,food_group,category,availability_tier,availability_region,season,calories,protein_g,carbs_g,fat_g,fiber_g,iron_mg,calcium_mg,potassium_mg,vit_c_mg,vit_b12_pg,folate_mcg,omega3_g,helps_increase,helps_decrease,importance_score
+Apple,fruit,raw,primary,all-india,year-round,52,0.3,14,0.2,2.4,0.12,6,107,4.6,0,3,0.0,"general_wellness","blood_sugar",0.55
+Banana,fruit,raw,primary,all-india,year-round,89,1.1,23,0.3,2.6,0.26,5,358,8.7,0,20,0.0,"potassium","",0.60
+Orange,fruit,raw,primary,all-india,winter,47,0.9,12,0.1,2.4,0.1,40,181,53.2,0,30,0.0,"vitaminC","",0.65
+Guava,fruit,raw,primary,all-india,year-round,68,2.6,14,1.0,5.4,0.26,18,417,228.3,0,49,0.0,"vitaminC","",0.72
+Papaya,fruit,raw,primary,all-india,year-round,43,0.5,11,0.3,1.7,0.3,20,182,60.9,0,37,0.0,"vitaminC","",0.60
+Pomegranate,fruit,raw,primary,all-india,winter,83,1.7,19,1.2,4.0,0.3,10,236,10.2,0,38,0.0,"iron","",0.66
+Mango,fruit,raw,primary,all-india,summer,60,0.8,15,0.4,1.6,0.2,11,168,36.4,0,43,0.01,"vitA","",0.58
+Amla,fruit,raw,primary,all-india,year-round,44,1.0,10,0.6,4.5,0.8,25,198,0.0,0,121,0.0,"vitaminC","",0.85
+Dates,fruit,raw,primary,all-india,year-round,282,2.5,75,0.4,6.7,0.9,39,696,0.0,0,15,0.0,"iron","blood_sugar",0.62
+Black Raisins,fruit,raw,primary,all-india,year-round,299,3.1,79,0.5,3.7,1.9,42,320,0.0,0,0,0.0,"iron","blood_sugar",0.65
+Jackfruit,fruit,raw,regional,south-india,summer,95,1.7,23.2,0.6,1.5,0.6,34,303,13.7,0,24,0.02,"fiber;vitC","",0.50
+Watermelon,fruit,raw,primary,all-india,summer,30,0.6,8,0.2,0.4,0.2,7,112,8.1,0,4,0.0,"hydration","",0.45
+Muskmelon,fruit,raw,primary,all-india,summer,34,0.8,8,0.2,0.9,0.2,9,267,2.0,0,6,0.0,"hydration","",0.46
+Lychee,fruit,raw,primary,east-india,short-season,66,0.8,17,0.4,1.3,0.3,5,171,71.0,0,14,0.0,"vitaminC","",0.55
+Sapota,fruit,raw,primary,south-india,year-round,83,0.4,20,1.1,5.3,0.8,21,193,14.7,0,2,0.0,"energy","",0.48
+Pear,fruit,raw,fallback,metro-india,winter,57,0.4,15,0.1,3.1,0.2,9,116,4.3,0,7,0.0,"fiber","",0.45
+Strawberry,fruit,raw,fallback,metro-india,imported,32,0.7,8,0.3,2.0,0.4,16,153,58.8,0,24,0.0,"vitaminC","",0.62
+Blueberry,fruit,raw,fallback,metro-india,imported,57,0.7,14,0.3,2.4,0.3,6,77,9.7,0,6,0.0,"antioxidants","",0.70
+Kiwi,fruit,raw,fallback,metro-india,imported,61,1.1,15,0.5,3.0,0.3,34,312,92.7,0,25,0.0,"vitaminC","",0.68
+Jamun,fruit,raw,regional,south-india,short-season,60,0.7,15,0.2,0.6,1.4,19,79,14.0,0,3,0.0,"blood_sugar_control","",0.72
+Spinach,vegetable,raw,primary,all-india,year-round,23,2.9,3.6,0.4,2.2,2.7,99,558,28.1,0,194,0.03,"iron;folate","",0.90
+Beetroot,vegetable,cooked,primary,all-india,year-round,44,1.7,10,0.2,2.8,0.8,16,325,4.9,0,109,0.0,"hemoglobin","blood_pressure",0.78
+Carrot,vegetable,raw,primary,all-india,year-round,41,0.9,10,0.2,2.8,0.3,33,320,5.9,0,19,0.01,"vitA","",0.55
+Cabbage,vegetable,raw,primary,all-india,year-round,25,1.3,6,0.1,2.5,0.5,40,170,36.6,0,43,0.0,"fiber;vitC","",0.50
+Cauliflower,vegetable,raw,primary,all-india,year-round,25,2.0,5,0.3,2.0,0.4,22,299,48.2,0,57,0.0,"vitC;fiber","",0.52
+Tomato,vegetable,raw,primary,all-india,year-round,18,0.9,3.9,0.2,1.2,0.3,10,237,13.7,0,15,0.0,"vitaminC","",0.48
+Onion,vegetable,raw,primary,all-india,year-round,40,1.1,9.3,0.1,1.7,0.2,23,146,8.1,0,19,0.0,"prebiotic","",0.45
+Green Beans,vegetable,cooked,primary,all-india,monsoon,35,1.9,7.9,0.3,3.4,1.0,37,211,12.2,0,33,0.02,"fiber;vitC","",0.55
+Okra,vegetable,cooked,primary,all-india,monsoon,33,1.9,7.5,0.2,3.2,0.6,82,299,23.0,0,60,0.0,"fiber;iron","",0.58
+Bitter Gourd,vegetable,cooked,primary,all-india,monsoon,17,1.0,3.7,0.2,2.8,0.4,19,319,84,0,72,0.0,"blood_sugar_control","",0.70
+Ridge Gourd,vegetable,cooked,primary,all-india,monsoon,20,0.6,4,0.1,2.0,0.3,20,180,8.8,0,15,0.0,"hydration;fiber","",0.40
+Cucumber,vegetable,raw,primary,all-india,summer,16,0.7,3.6,0.1,0.5,0.3,16,147,2.8,0,7,0.0,"hydration","",0.35
+Bottle Gourd,vegetable,cooked,primary,all-india,summer,14,0.6,3,0.2,1.2,0.2,20,140,17.0,0,10,0.0,"hydration","",0.32
+Pumpkin,vegetable,cooked,primary,all-india,autumn,20,1.0,4.9,0.1,1.1,0.8,21,340,9.0,0,16,0.0,"vitA;fiber","",0.50
+Brinjal,vegetable,cooked,primary,all-india,monsoon,25,1.0,6,0.2,3.4,0.2,9,229,2.2,0,22,0.0,"fiber;antioxidants","",0.45
+Fenugreek Leaves,vegetable,raw,primary,all-india,year-round,49,4.4,6.8,0.6,2.5,4.0,395,770,0.0,0,57,0.0,"iron;folate","",0.74
+Drumstick Leaves,vegetable,raw,regional,south-india,year-round,64,9.4,8.5,1.4,2.0,4.0,185,500,13.0,0,220,0.02,"iron;calcium","",0.94
+Bamboo Shoot,vegetable,cooked,regional,northeast-india,short-season,27,2.6,5.2,0.3,1.2,0.5,20,270,0.0,0,7,0.0,"fiber","",0.55
+Lotus Stem,vegetable,cooked,regional,north-india,monsoon,74,2.6,17,0.1,4.9,1.2,45,363,4.2,0,13,0.0,"fiber","",0.55
+Radish,vegetable,raw,primary,all-india,winter,16,0.7,3.4,0.1,1.6,0.3,25,233,14.8,0,28,0.0,"digestion","",0.48
+Colocasia Leaves,vegetable,cooked,regional,east-india,monsoon,43,3.7,6.2,0.4,1.5,2.4,220,484,35,0,200,0.0,"iron;calcium","",0.82
+Taro Root,vegetable,cooked,primary,all-india,year-round,142,0.5,34,0.1,5.1,0.6,18,615,4.5,0,22,0.0,"energy","",0.48
+Yam,vegetable,cooked,primary,all-india,year-round,118,1.5,27.2,0.2,4.1,0.5,17,816,17.1,0,23,0.0,"fiber","",0.50
+Moong Dal,dal,cooked,primary,all-india,year-round,105,7.2,18.3,0.7,7.6,1.6,25,270,0.0,0,15,0.0,"protein;iron","",0.72
+Masoor Dal,dal,cooked,primary,all-india,year-round,116,9.0,20.0,0.4,8.7,3.3,19,250,0.0,0,36,0.0,"protein;folate","",0.70
+Chickpeas,dal,cooked,primary,all-india,year-round,164,9.0,27.0,2.6,7.6,2.9,49,291,0.0,0,172,0.05,"protein;iron;fiber","",0.78
+Rajma,dal,cooked,primary,all-india,year-round,127,8.7,22.8,0.5,6.0,2.9,83,400,0.0,0,140,0.0,"protein;iron","",0.76
+Toor Dal,dal,cooked,primary,all-india,year-round,356,22.3,58.5,1.6,15.6,3.6,120,600,0.0,0,200,0.0,"protein;iron","",0.70
+Black Gram,dal,cooked,primary,all-india,year-round,341,25,58,1.4,18.3,7.6,154,983,0.0,0,216,0.0,"protein;iron","",0.76
+Horse Gram,dal,cooked,regional,south-india,year-round,321,22,57,0.5,5.3,6.8,287,1100,0.0,0,76,0.0,"iron;protein","",0.82
+Cowpea,dal,cooked,primary,all-india,year-round,116,8,20,0.5,8.2,4.9,77,278,1.5,0,209,0.0,"protein;iron","",0.75
+Green Gram Whole,dal,cooked,primary,all-india,year-round,105,7,19,0.4,7.6,1.5,27,266,0.0,0,61,0.0,"protein;iron","",0.70
+Bengal Gram,dal,cooked,primary,all-india,year-round,164,19,61,6,17,3.0,49,291,0.0,0,172,0.05,"protein;fiber","",0.78
+White Rice,grain,cooked,primary,all-india,year-round,130,2.7,28,0.3,0.4,0.1,10,26,0.0,0,35,0.0,"energy","",0.50
+Brown Rice,grain,cooked,primary,all-india,year-round,111,2.6,23,0.9,1.8,0.4,10,86,0.0,0,23,0.0,"fiber","",0.64
+Wheat Flour,grain,raw,primary,all-india,year-round,364,12,76,1,10.7,3.6,43,431,0.0,0,38,0.0,"energy;fiber","",0.58
+Ragi,grain,cooked,regional,south-india,year-round,108,3.4,23,1,3.6,3.9,344,408,0.0,0,205,0.0,"calcium;iron","",0.84
+Bajra,grain,cooked,regional,west-india,year-round,361,12,67,5,7.6,6.0,21,280,0.0,0,42,0.0,"fiber;energy","",0.66
+Jowar,grain,cooked,primary,all-india,year-round,119,3.3,22,1.3,6.7,2.6,25,250,0.0,0,30,0.02,"fiber","",0.68
+Barley,grain,cooked,primary,all-india,year-round,123,2.3,28.2,0.4,3.8,1.3,28,280,0.0,0,22,0.02,"LDL_control","",0.75
+Millet Mixed,grain,cooked,primary,all-india,year-round,119,3.5,20,1.5,8.0,2.0,40,250,0.0,0,30,0.05,"fiber","",0.70
+Foxtail Millet,grain,cooked,primary,south-india,year-round,351,12.3,60,4.3,6.7,2.8,31,250,0.0,0,15,0.0,"fiber","",0.70
+Kodo Millet,grain,cooked,primary,all-india,year-round,353,9.8,67,3.6,5.9,1.7,35,144,0.0,0,27,0.0,"fiber","",0.70
+Little Millet,grain,cooked,primary,south-india,year-round,207,7.7,38,1.7,7.6,1.6,17,220,0.0,0,9,0.0,"fiber","",0.68
+Barnyard Millet,grain,cooked,primary,all-india,year-round,307,11.2,55,3.6,10.1,18.6,22,256,0.0,0,18,0.0,"fiber","",0.72
+Almonds,nut,raw,primary,all-india,year-round,579,21,22,50,12.5,3.7,264,705,0,0,60,0.03,"vitE;healthy_fats","",0.80
+Walnuts,nut,raw,primary,all-india,year-round,654,15,14,65,6.7,2.6,441,98,0,0,9.1,2.5,"omega3","",0.85
+Peanuts,nut,raw,primary,all-india,year-round,567,26,16,49,8.5,1.9,92,705,0,0,240,0.09,"protein","",0.75
+Pistachios,nut,raw,fallback,metro-india,year-round,562,20.2,28,45,10.3,4.0,105,1025,5.6,0,51,0.3,"healthy_fats","",0.75
+Cashews,nut,raw,primary,all-india,year-round,553,18,30,44,3.3,6.7,37,565,0,0,0.01,0,"iron","",0.68
+Pumpkin Seeds,seed,raw,primary,all-india,year-round,559,30,11,49,6.0,8.8,46,919,0,0,58,0.01,"iron;zinc","",0.88
+Black Sesame,seed,raw,primary,all-india,year-round,573,17.7,23.4,49.7,11.8,14.6,989,406,0,0,97,0.03,"calcium;iron","",0.80
+Chia Seeds,seed,raw,fallback,metro-india,imported,486,17,42,31,34,7.7,631,407,1.6,0,49,17.8,"omega3","blood_sugar",0.92
+Flax Seeds,seed,raw,primary,all-india,year-round,534,18,29,42,27.3,2.7,67.3,813,0,0,87,22.8,"omega3","",0.90
+Garden Cress,seed,raw,primary,all-india,year-round,454,23,33,24,8.0,6.4,377,606,0,0,80,0.0,"iron;calcium","",0.84
+Sunflower Seeds,seed,raw,primary,all-india,year-round,584,20.8,20,51.5,8.6,5.0,1.4,227,0.0,0,645,0.01,"vitE;magnesium","",0.72
+Sesame Seeds,seed,raw,primary,all-india,year-round,573,17.7,23.4,49.7,11.8,14.6,989,406,0.0,0,97,0.03,"calcium;iron","",0.78
+Mustard Oil,oil,raw,primary,north-india,year-round,884,0,0,100,0,0,0,0,0.0,0,0,0.0,"heart_health","",0.55
+Groundnut Oil,oil,raw,primary,all-india,year-round,884,0,0,100,0,0,0,0,0.0,0,0,0.0,"energy","",0.40
+Coconut Oil,oil,raw,primary,island-india,year-round,892,0,0,100,0,0,0,0,0.0,0,0,0.07,"energy","",0.45
+Olive Oil,oil,raw,fallback,metro-india,imported,884,0,0,100,0,0,1.5,0,0.0,0,0,1.0,"hdl","LDL",0.80
+Ghee,oil,raw,primary,all-india,year-round,900,0,0,100,0,0,2,0,0.0,0,0,0.0,"energy","",0.30
+Milk,dairy,liquid,primary,all-india,year-round,42,3.4,5,1,0,0.03,125,150,0.4,0,5,0.02,"calcium;protein","",0.80
+Curd,dairy,cultured,primary,all-india,year-round,98,11,3.4,4.3,0,0.1,110,155,1.2,0,12,0.02,"probiotics","",0.78
+Paneer,dairy,raw,primary,all-india,year-round,265,18,6,20,0,0.7,208,265,0,0,265,0.01,"protein;calcium","",0.82
+Buttermilk,dairy,liquid,primary,all-india,year-round,40,3.3,4.2,1.8,0.5,0.1,120,150,0,0,10,0.0,"probiotics;hydration","",0.60
+Buffalo Milk,dairy,liquid,primary,north-india,year-round,97,3.8,5.2,6.9,0,0.2,195,180,4.0,0,6,0.05,"calcium;energy","",0.82
+Goat Milk,dairy,liquid,fallback,metro-india,year-round,69,3.6,4.5,4.1,0,0.3,134,204,1.3,0,2,0.04,"calcium;protein","",0.70
+Egg,protein,boiled,primary,all-india,year-round,155,13,1.1,11,0,1.2,50,126,0.0,1.1,47,0.05,"b12;protein","",0.88
+Tofu,protein,cooked,primary,all-india,year-round,76,8,1.9,4.8,0.3,1.6,350,121,0.0,0,15,0.3,"plant_protein;calcium","",0.72
+Soya Chunks,protein,cooked,primary,all-india,year-round,345,52,33,0.3,13,15,350,300,0.0,0,180,0.05,"protein","",0.80
+Sardine,fish,cooked,regional,coastal-india,year-round,208,25,0,11,0,2.9,382,397,8.9,0,8,1.5,"omega3;b12","",0.85
+Hilsa,fish,cooked,regional,east-india,seasonal,220,22,0,14,0,1.2,15,300,8.0,0,60,6.0,"omega3;protein","",0.84
+Rohu,fish,cooked,primary,all-india,coastal-season,130,18,0,6,0,0.5,70,300,2.0,0,10,0.3,"protein;omega3","",0.70
+Salmon,fish,cooked,fallback,metro-india,imported,208,20,0,13,0,0.3,9,363,0.0,0,25,2.3,"omega3;b12","",0.95
+Turmeric,spice,raw,primary,all-india,year-round,312,8,67,3,21,0.7,21,208,0,0,25,0.0,"anti_inflammatory","",0.82
+Ginger,spice,raw,primary,all-india,year-round,80,1.8,18,0.8,2.0,0.6,16,415,0,0,9,0.0,"digestion","",0.78
+Garlic,spice,raw,primary,all-india,year-round,149,6.4,33,0.5,2.1,1.7,181,401,0,0,9,0.0,"immunity","LDL",0.83
+Cinnamon,spice,raw,fallback,all-india,imported,247,4,81,1.2,53,0.4,10,431,0,0,0,0.0,"blood_sugar_control","",0.80
+Moringa Powder,supplement,raw,primary,all-india,year-round,375,27,50,5,19,28.2,17.3,1324,0,0,430,0.05,"iron;calcium;vitC","",0.93
+Cod Liver Oil,supplement,raw,fallback,metro-india,imported,902,0,0,100,0,0,0,0,0,0,0,3.0,"vitD;omega3","",0.90
+Nutritional Yeast,supplement,raw,fallback,metro-india,imported,325,40,40,5,20,0.5,25,815,0,8,3,0.0,"b12","",0.88
+Red Rice,grain,cooked,regional,northeast-india,year-round,111,2.6,23,0.9,2.5,1.2,21,120,0.0,0,33,0.01,"fiber","",0.66
+Tapioca,vegetable,cooked,regional,island-india,year-round,112,0.9,27,0.3,1.4,0.3,16,271,0.0,0,11,0.0,"energy","",0.45
+Perilla Seeds,seed,raw,regional,northeast-india,short-season,515,21,12,38,8,8.0,40,560,0.0,0,110,6.0,"omega3;hdl","",0.86
+Black Sesame,seed,raw,primary,all-india,year-round,573,17.7,23.4,49.7,11.8,14.6,989,406,0.0,0,97,0.03,"calcium;iron","",0.80
+Garden Cress,seed,raw,primary,all-india,year-round,454,23,33,24,8.0,6.4,377,606,0,0,80,0.0,"iron;calcium","",0.84
+Poppy Seeds,seed,raw,primary,north-india,year-round,525,18,28,42,19,15.9,1438,719,1.0,0,82,0.02,"calcium;healthy_fats","",0.75
+Pistachios,nut,raw,fallback,metro-india,year-round,562,20.2,28,45,10.3,4.0,105,1025,5.6,0,51,0.3,"healthy_fats","",0.75
+Pecans,nut,raw,fallback,metro-india,imported,691,9.2,14,72,9.6,2.5,70,410,0.0,0,9,0.0,"healthy_fats","",0.65
+Hazelnuts,nut,raw,fallback,metro-india,imported,628,15,17,61,10,4.7,114,680,0.0,0,80,0.1,"healthy_fats","",0.70
+Macadamia,nut,raw,fallback,metro-india,imported,718,8,14,76,8.6,3.7,85,368,1.0,0,11,0.2,"healthy_fats","",0.65
+King Fish,fish,cooked,regional,coastal-india,coastal-season,105,20,0,3,0,1,20,300,1.3,0,12,1.1,"protein","",0.75
+Mackerel,fish,cooked,regional,coastal-india,year-round,205,19,0,13.9,0,1.3,12,314,0.0,0,10,2.7,"omega3","",0.88
+Pomfret,fish,cooked,regional,coastal-india,seasonal,90,18,0,2,0,1.2,12,210,2.0,0,5,0.8,"omega3","",0.80
+River Catfish,fish,cooked,regional,east-india,seasonal,173,22,0,8,0,1.5,240,305,3.5,0,7,0.6,"protein","",0.72
+Fresh Turmeric Root,spice,raw,primary,all-india,year-round,354,7.8,65,10,21,0.8,160,208,0.0,0,20,0.0,"anti_inflammatory","",0.80
+Cloves,spice,raw,primary,all-india,imported,323,6,61,20,34,11.8,632,1020,0.2,0,25,0.0,"anti_inflammatory","",0.82
+Black Pepper,spice,raw,primary,all-india,imported,255,10,64,3.3,25,14,443,1329,21.0,0,20,0.0,"digestion","",0.78
+Cardamom,spice,raw,primary,south-india,imported,311,11,68,6.7,28,14.9,383,1113,20.0,0,10,0.0,"digestion","",0.75
+Bay Leaf,spice,raw,primary,all-india,year-round,313,8,75,1,26,43,834,529,46.0,0,180,0.0,"digestion","",0.60

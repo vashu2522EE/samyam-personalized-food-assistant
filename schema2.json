@@ -1,0 +1,32 @@
+{
+  "consider_eating": [
+    {
+      "food": "string",
+      "reason": "string",
+      "weekly_amount": "string",
+      "priority": "primary | secondary"
+    }
+  ],
+  "avoid_eating": [
+    {
+      "food": "string",
+      "reason": "string"
+    }
+  ],
+  "daily_targets": {
+    "calories_kcal_range": {
+      "min": 0,
+      "max": 0
+    },
+    "water_liters_range": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "guidance_notes": [
+    {
+      "type": "eating_pattern",
+      "text": "string"
+    }
+  ]
+}

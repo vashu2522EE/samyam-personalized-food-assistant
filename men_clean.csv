@@ -1,0 +1,89 @@
+biomarker,gender,lab_normal_low,lab_normal_high,optimal_low,optimal_high,aspirational_low,aspirational_high,safety_upper_limit,guidance_note,medical_intervention_flag
+Hemoglobin,Men,13.0,17.0,15.0,16.0,16.0,16.8,17.5,"Aim for high oxygen-carrying capacity while avoiding polycythemia; increase via iron/B12/folate, training and altitude exposure. Monitor Hct.",No
+RBC Count,Men,4.7,6.1,5.1,5.5,5.5,5.8,6.2,"Target robust RBC count for O\uc0\u8322  delivery; watch viscosity at high values.",No
+Hematocrit,Men,40.0,52.0,45.0,48.0,48.0,50.5,52.5,"Optimize hematocrit for oxygen transport; avoid >52 (risk of thrombosis).",Yes
+WBC Count,Men,4.0,11.0,5.0,8.0,5.0,8.5,12.0,"Keep in normal optimal window; high values indicate inflammation/infection.",No
+Platelets,Men,150000,450000,200000,300000,200000,320000,450000,"Maintain platelet count for clotting balance; extremes require clinical review.",No
+Ferritin,Men,30,400,70,120,80,150,300,"Ferritin reflects iron stores; aim moderate-high (avoid iron overload). If high, investigate; if low, replete slowly.",Yes
+Serum Iron,Men,60,170,90,120,100,140,200,"Optimize serum iron within physiologic range; correct iron deficiency with diet/supplement under guidance.",No
+Transferrin Saturation (TSAT),Men,15,50,25,35,28,40,55,"TSAT indicates iron availability; target for effective erythropoiesis; extremes need evaluation.",No
+Vitamin B12,Men,200,900,550,800,600,1200,1500,"Support neurological function and erythropoiesis. High-dose B12 usually safe but investigate excessive levels.",No
+Folate,Men,3.0,17.0,8.0,15.0,10.0,20.0,30.0,"Folate supports RBC production and methylation; supplement if low.",No
+Vitamin D (25-OH),Men,20,100,40,60,60,80,120,"Supports bone, immune, and performance; higher targets require monitoring Ca and renal function.",Yes
+Vitamin A,Men,20,80,40,60,50,80,120,"Important for vision & immunity; avoid chronic excessive supplementation (toxicity).",No
+Vitamin E,Men,5,20,10,15,12,20,30,"Antioxidant support; supplementation only if deficient or advised.",No
+Vitamin K,Men,0.2,3.2,0.6,2.0,0.8,3.0,5.0,"Important for coagulation and bone health; dietary suffices for most.",No
+Fasting Glucose,Men,70,100,80,88,78,95,125,"Aim tight fasting glucose for metabolic health; persistent high values require clinical pathway.",No
+HbA1c,Men,4.8,5.6,4.8,5.2,4.6,5.4,6.0,"Target narrow HbA1c to reduce metabolic risk; below 4.6 may indicate hypoglycemia in some contexts.",Yes
+Fasting Insulin,Men,2.0,20.0,3.0,6.0,2.5,7.0,20.0,"Lower fasting insulin indicates insulin sensitivity; lifestyle first-line to optimize.",No
+HOMA-IR,Men,0.5,2.0,0.6,1.5,0.5,1.8,3.0,"Insulin resistance index \'97 lower is better; use for metabolic optimization.",No
+Triglycerides,Men,0,150,50,80,40,100,200,"Lower triglycerides reduce CVD risk; dietary + exercise effective.",No
+LDL-C,Men,0,130,70,100,60,120,160,"Lower LDL beneficial for cardiovascular risk; aggressive lowering may require meds.",Yes
+HDL-C,Men,40,100,55,70,60,90,120,"Higher HDL generally protective; target higher for performance & recovery.",No
+Total Cholesterol,Men,0,200,150,180,140,200,260,"Total cholesterol contextual; focus on LDL/ApoB pattern.",No
+ApoB,Men,0,90,60,80,55,90,110,"ApoB is atherogenic particle measure; lower is better \'97 treat aggressively if high.",Yes
+Lp(a),Men,0,50,10,30,5,50,80,"Genetic risk factor; lowering options limited \'97 flag if high; specialist consult recommended.",Yes
+hsCRP,Men,0.0,3.0,0.0,0.7,0.0,1.0,3.0,"Inflammation marker \'97 aim very low for recovery and longevity.",No
+Creatinine,Men,0.7,1.3,0.9,1.1,0.8,1.2,1.5,"Kidney function surrogate; track eGFR; large deviations require nephrology input.",Yes
+eGFR,Men,60,120,90,110,85,115,60,"Estimated GFR \'97 aim high normal (>90) for metabolic robustness; low values need urgent review.",Yes
+Uric Acid,Men,3.4,7.0,4.5,6.0,4.0,6.8,8.0,"Keep in mid-range to avoid gout and metabolic effects.",No
+ALT,Men,10,55,12,30,10,40,60,"Liver enzyme; lower values indicate healthy liver; optimize through lifestyle.",No
+AST,Men,10,40,15,30,12,35,50,"Liver/muscle enzyme; interpret with ALT and clinical context.",No
+GGT,Men,9,48,10,35,9,40,60,"Marker of liver stress/ETOH; lower is better.",No
+Testosterone Total,Men,300,1000,600,900,800,1100,1200,"Higher testosterone improves strength and muscle; aspirational peaks require medical oversight if pharmacological means used. Monitor Hct, lipids, PSA.",Yes
+Testosterone Free,Men,5,25,12,20,15,30,35,"Free T is biologically active; higher improves performance but monitor safety markers.",Yes
+Estradiol (E2),Men,10,40,20,40,20,60,80,"E2 needed for bone and libido but too high causes issues; keep moderate.",Yes
+Progesterone,Men,0.1,1.0,0.2,1.2,0.2,2.0,3.0,"Normally low in men; not a primary target.",No
+SHBG,Men,10,57,25,40,20,45,70,"Affects free testosterone; interpret along with total T.",No
+DHEA-S,Men,80,560,200,400,250,600,800,"Adrenal androgen \'97 higher within physiologic range can support vigor; monitor.",Yes
+Cortisol AM,Men,5,25,8,18,6,20,30,"Morning cortisol \'97 aim well-regulated HPA axis; extremes need clinical evaluation.",Yes
+TSH,Men,0.4,4.5,1.0,2.0,0.8,2.5,4.5,"Aim for mid-range TSH for optimal metabolism and energy.",Yes
+Free T3,Men,2.3,4.2,3.2,3.7,3.0,4.0,5.0,"Free T3 supports metabolic rate and recovery; optimization may involve thyroid clinician.",Yes
+Free T4,Men,0.8,1.8,1.1,1.4,1.0,1.6,2.0,"Free T4 supports stable thyroid function.",Yes
+Reverse T3,Men,10,24,12,18,10,20,30,"Elevated rT3 suggests stress/adaptation; aim low-normal.",No
+Omega-3 Index,Men,2.0,8.0,6.0,8.0,7.0,10.0,12.0,"Higher omega-3 index supports recovery, cognition and heart health; aim >=6%.",No
+Homocysteine,Men,5.0,15.0,6.0,9.0,5.0,10.0,12.0,"Lower homocysteine supports cardiovascular and cognitive health; optimize with B vitamins.",No
+Hemoglobin,Women,12.0,15.5,13.5,14.5,14.5,15.5,16.5,"Aim above anemia threshold and toward optimal for energy; consider menstrual losses and ferritin.",No
+RBC Count,Women,4.2,5.4,4.5,5.0,4.8,5.3,5.6,"Optimize RBC for oxygen delivery; monitor with ferritin.",No
+Hematocrit,Women,36.0,46.0,40.0,44.0,43.0,46.0,48.0,"Keep hematocrit balanced; avoid polycythemia.",Yes
+WBC Count,Women,4.0,11.0,5.0,8.0,5.0,8.5,12.0,"Same guidance as men; inflammation signals need workup.",No
+Platelets,Women,150000,450000,220000,300000,220000,320000,450000,"Ensure clotting function and recovery capacity; extremes need medical review.",No
+Ferritin,Women,20,150,50,90,60,120,250,"Women need higher ferritin target to offset menstrual losses and support performance; avoid overload.",Yes
+Serum Iron,Women,50,170,80,110,90,130,180,"Keep iron availability adequate for oxygen transport and energy.",No
+Transferrin Saturation (TSAT),Women,15,50,25,35,28,40,55,"Use TSAT with ferritin to guide iron interventions.",No
+Vitamin B12,Women,200,900,550,800,600,1200,1500,"Support B12 for energy and neurologic function; supplement if low.",No
+Folate,Women,3.0,17.0,8.0,15.0,10.0,20.0,30.0,"Crucial for RBC production and reproductive health; higher targets for women planning pregnancy.",No
+Vitamin D (25-OH),Women,20,100,40,60,60,80,120,"Same as men \'97 supports bone, immunity and hormonal health.",Yes
+Vitamin A,Women,20,80,40,60,50,80,120,"Avoid chronic over-supplementation; dietary sources preferred.",No
+Vitamin E,Women,5,20,10,15,12,20,30,"Antioxidant support; use dietary sources primarily.",No
+Vitamin K,Women,0.2,3.2,0.6,2.0,0.8,3.0,5.0,"Supports coagulation and bone \'97 maintain dietary intake.",No
+Fasting Glucose,Women,70,100,80,88,78,95,125,"Maintain tight fasting glucose control for metabolic health.",No
+HbA1c,Women,4.8,5.6,4.8,5.2,4.6,5.4,6.0,"Aim narrow HbA1c window; interpret with clinical context.",Yes
+Fasting Insulin,Women,2.0,20.0,3.0,6.0,2.5,7.0,20.0,"Aim for insulin sensitivity via diet/exercise.",No
+HOMA-IR,Women,0.5,2.0,0.6,1.5,0.5,1.8,3.0,"Lower HOMA-IR indicates metabolic health.",No
+Triglycerides,Women,0,150,50,80,40,100,200,"Same lipid guidance as men; lower values aid metabolic health.",No
+LDL-C,Women,0,130,70,100,60,120,160,"Lower LDL reduces CV risk; may require meds if genetic or high.",Yes
+HDL-C,Women,50,100,60,75,65,90,120,"Higher HDL protective; aim higher in women as baseline is higher.",No
+Total Cholesterol,Women,0,200,150,180,140,200,260,"Contextual \'97 focus on LDL/ApoB.",No
+ApoB,Women,0,90,60,80,55,90,110,"ApoB crucial for particle burden; treat if elevated.",Yes
+Lp(a),Women,0,50,10,30,5,50,80,"Genetic risk \'97 specialist input if high; limited dietary change.",Yes
+hsCRP,Women,0.0,3.0,0.0,0.8,0.0,1.0,3.0,"Aim very low inflammation for recovery and longevity.",No
+Creatinine,Women,0.6,1.1,0.7,0.9,0.6,1.0,1.4,"Kidney marker; adjust for muscle mass in interpretation.",Yes
+eGFR,Women,60,120,90,110,85,115,60,"Aim >90 for robust kidney function; lower values need specialist review.",Yes
+Uric Acid,Women,2.5,6.2,3.0,5.0,3.0,6.0,7.0,"Keep in mid-range to avoid gout and metabolic stress.",No
+ALT,Women,10,55,12,28,10,35,60,"Lower ALT indicates healthy liver; lifestyle interventions help.",No
+AST,Women,10,40,15,28,12,35,50,"Interpret with ALT.",No
+GGT,Women,9,48,10,35,9,40,60,"Marker of liver stress/ETOH; keep low.",No
+Testosterone Total,Women,15,70,30,60,35,80,150,"Higher T within physiologic range improves strength and libido; supra-physiologic levels require medical oversight; consider reproductive goals.",Yes
+Testosterone Free,Women,0.3,6.0,1.0,4.0,1.0,6.0,10.0,"Free T influences energy and performance; monitor for virilizing effects.",Yes
+Estradiol (E2),Women,15,350,60,120,80,250,500,"E2 varies with cycle; target depends on age/goal; optimization may involve cycle-aware planning.",Yes
+Progesterone,Women,0.1,20,1.0,10.0,2.0,15.0,25.0,"Cycle-dependent \'97 luteal-phase targets differ; use in reproductive planning.",Yes
+SHBG,Women,18,144,40,60,35,80,200,"SHBG modulates free sex steroids; interpret alongside total hormones.",No
+DHEA-S,Women,35,430,80,300,100,450,600,"Adrenal androgen support for vigor; high levels need evaluation.",Yes
+Cortisol AM,Women,5,25,8,18,6,20,30,"Aim for well-regulated diurnal cortisol; extremes require clinical workup.",Yes
+TSH,Women,0.4,4.5,1.0,2.0,0.8,2.5,4.5,"Mid-range TSH supports metabolic health and fertility.",Yes
+Free T3,Women,2.3,4.2,3.1,3.6,3.0,4.0,5.0,"Optimize Free T3 for energy; clinical management may be needed to adjust.",Yes
+Free T4,Women,0.8,1.8,1.1,1.4,1.0,1.6,2.0,"Supports steady thyroid function.",Yes
+Reverse T3,Women,10,24,12,18,10,20,30,"Lower rT3 supports good metabolic state.",No
+Omega-3 Index,Women,2.0,8.0,6.0,8.0,7.0,10.0,12.0,"Aim for >=6% for anti-inflammatory and cognitive benefits.",No
+Homocysteine,Women,5.0,15.0,6.0,9.0,5.0,10.0,12.0,"Lower homocysteine supports CV and cognitive health; optimize with B vitamins.",No

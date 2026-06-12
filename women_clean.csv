@@ -1,0 +1,45 @@
+biomarker,gender,lab_normal_low,lab_normal_high,optimal_low,optimal_high,aspirational_low,aspirational_high,safety_upper_limit,guidance_note,medical_intervention_flag
+Hemoglobin,Women,12.0,15.5,13.5,14.5,14.5,15.5,16.5,"Aim above anemia threshold and toward optimal for energy; consider menstrual losses and ferritin.",No
+RBC Count,Women,4.2,5.4,4.5,5.0,4.8,5.3,5.6,"Optimize RBC for oxygen delivery; monitor with ferritin.",No
+Hematocrit,Women,36.0,46.0,40.0,44.0,43.0,46.0,48.0,"Keep hematocrit balanced; avoid polycythemia.",Yes
+WBC Count,Women,4.0,11.0,5.0,8.0,5.0,8.5,12.0,"Same guidance as men; inflammation signals need workup.",No
+Platelets,Women,150000,450000,220000,300000,220000,320000,450000,"Ensure clotting function and recovery capacity; extremes need medical review.",No
+Ferritin,Women,20,150,50,90,60,120,250,"Women need higher ferritin target to offset menstrual losses and support performance; avoid overload.",Yes
+Serum Iron,Women,50,170,80,110,90,130,180,"Keep iron availability adequate for oxygen transport and energy.",No
+Transferrin Saturation (TSAT),Women,15,50,25,35,28,40,55,"Use TSAT with ferritin to guide iron interventions.",No
+Vitamin B12,Women,200,900,550,800,600,1200,1500,"Support B12 for energy and neurologic function; supplement if low.",No
+Folate,Women,3.0,17.0,8.0,15.0,10.0,20.0,30.0,"Crucial for RBC production and reproductive health; higher targets for women planning pregnancy.",No
+Vitamin D (25-OH),Women,20,100,40,60,60,80,120,"Same as men \'97 supports bone, immunity and hormonal health.",Yes
+Vitamin A,Women,20,80,40,60,50,80,120,"Avoid chronic over-supplementation; dietary sources preferred.",No
+Vitamin E,Women,5,20,10,15,12,20,30,"Antioxidant support; use dietary sources primarily.",No
+Vitamin K,Women,0.2,3.2,0.6,2.0,0.8,3.0,5.0,"Supports coagulation and bone \'97 maintain dietary intake.",No
+Fasting Glucose,Women,70,100,80,88,78,95,125,"Maintain tight fasting glucose control for metabolic health.",No
+HbA1c,Women,4.8,5.6,4.8,5.2,4.6,5.4,6.0,"Aim narrow HbA1c window; interpret with clinical context.",Yes
+Fasting Insulin,Women,2.0,20.0,3.0,6.0,2.5,7.0,20.0,"Aim for insulin sensitivity via diet/exercise.",No
+HOMA-IR,Women,0.5,2.0,0.6,1.5,0.5,1.8,3.0,"Lower HOMA-IR indicates metabolic health.",No
+Triglycerides,Women,0,150,50,80,40,100,200,"Same lipid guidance as men; lower values aid metabolic health.",No
+LDL-C,Women,0,130,70,100,60,120,160,"Lower LDL reduces CV risk; may require meds if genetic or high.",Yes
+HDL-C,Women,50,100,60,75,65,90,120,"Higher HDL protective; aim higher in women as baseline is higher.",No
+Total Cholesterol,Women,0,200,150,180,140,200,260,"Contextual \'97 focus on LDL/ApoB.",No
+ApoB,Women,0,90,60,80,55,90,110,"ApoB crucial for particle burden; treat if elevated.",Yes
+Lp(a),Women,0,50,10,30,5,50,80,"Genetic risk \'97 specialist input if high; limited dietary change.",Yes
+hsCRP,Women,0.0,3.0,0.0,0.8,0.0,1.0,3.0,"Aim very low inflammation for recovery and longevity.",No
+Creatinine,Women,0.6,1.1,0.7,0.9,0.6,1.0,1.4,"Kidney marker; adjust for muscle mass in interpretation.",Yes
+eGFR,Women,60,120,90,110,85,115,60,"Aim >90 for robust kidney function; lower values need specialist review.",Yes
+Uric Acid,Women,2.5,6.2,3.0,5.0,3.0,6.0,7.0,"Keep in mid-range to avoid gout and metabolic stress.",No
+ALT,Women,10,55,12,28,10,35,60,"Lower ALT indicates healthy liver; lifestyle interventions help.",No
+AST,Women,10,40,15,28,12,35,50,"Interpret with ALT.",No
+GGT,Women,9,48,10,35,9,40,60,"Marker of liver stress/ETOH; keep low.",No
+Testosterone Total,Women,15,70,30,60,35,80,150,"Higher T within physiologic range improves strength and libido; supra-physiologic levels require medical oversight; consider reproductive goals.",Yes
+Testosterone Free,Women,0.3,6.0,1.0,4.0,1.0,6.0,10.0,"Free T influences energy and performance; monitor for virilizing effects.",Yes
+Estradiol (E2),Women,15,350,60,120,80,250,500,"E2 varies with cycle; target depends on age/goal; optimization may involve cycle-aware planning.",Yes
+Progesterone,Women,0.1,20,1.0,10.0,2.0,15.0,25.0,"Cycle-dependent \'97 luteal-phase targets differ; use in reproductive planning.",Yes
+SHBG,Women,18,144,40,60,35,80,200,"SHBG modulates free sex steroids; interpret alongside total hormones.",No
+DHEA-S,Women,35,430,80,300,100,450,600,"Adrenal androgen support for vigor; high levels need evaluation.",Yes
+Cortisol AM,Women,5,25,8,18,6,20,30,"Aim for well-regulated diurnal cortisol; extremes require clinical workup.",Yes
+TSH,Women,0.4,4.5,1.0,2.0,0.8,2.5,4.5,"Mid-range TSH supports metabolic health and fertility.",Yes
+Free T3,Women,2.3,4.2,3.1,3.6,3.0,4.0,5.0,"Optimize Free T3 for energy; clinical management may be needed to adjust.",Yes
+Free T4,Women,0.8,1.8,1.1,1.4,1.0,1.6,2.0,"Supports steady thyroid function.",Yes
+Reverse T3,Women,10,24,12,18,10,20,30,"Lower rT3 supports good metabolic state.",No
+Omega-3 Index,Women,2.0,8.0,6.0,8.0,7.0,10.0,12.0,"Aim for >=6% for anti-inflammatory and cognitive benefits.",No
+Homocysteine,Women,5.0,15.0,6.0,9.0,5.0,10.0,12.0,"Lower homocysteine supports CV and cognitive health; optimize with B vitamins.",No

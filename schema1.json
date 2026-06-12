@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "product": "samyam",
+    "version": "1.1",
+    "intent": "nutrition_guidance_only"
+  },
+  "user_profile": {
+    "name": "string",
+    "age": 0,
+    "gender": "male",
+    "height_cm": 0,
+    "weight_kg": 0,
+    "activity_level": "low",
+    "location": {
+      "city": "string",
+      "region": "string",
+      "country": "string"
+    }
+  },
+  "daily_targets": {
+    "calorie_range_kcal": {
+      "min": 0,
+      "max": 0
+    },
+    "water_range_liters": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "biomarkers": [
+    {
+      "name": "string",
+      "value": 0,
+      "unit": "string",
+      "optimal_range": {
+        "low": 0,
+        "high": 0
+      },
+      "category": "food_responsive"
+    }
+  ],
+  "constraints": {
+    "allergies": [
+      "string"
+    ],
+    "exclude_supplements": true,
+    "exclude_medical_advice": true
+  },
+  "food_catalog": [
+    {
+      "food_name": "string",
+      "region_tag": "local",
+      "nutrients": [
+        "string"
+      ]
+    }
+  ]
+}
